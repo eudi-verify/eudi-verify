@@ -187,13 +187,14 @@ Behind a reverse proxy or CDN, pass the restored client IP into handler context 
 
 Optional config block that switches the engine to a signed request object (JAR): `x509_hash` client*id, `request_uri` served from `getAuthorizationRequest`, `direct_post.jwt` encrypted responses. This path is OpenID Certified for the \_OID4VP-1.0+HAIP-1.0 Verifier `iso_mdl` `direct_post.jwt`* profile (2026-08-14): see `docs/SUPPORTED.md` and `docs/INTEROP.md`.
 
-| Option                        | Purpose                                                            |
-| ----------------------------- | ------------------------------------------------------------------ |
-| `signer`                      | Keypair bound to `certificateChain[0]` (leaf first)                |
-| `certificateChain`            | DER-encoded X.509 chain, leaf first                                |
-| `requestUriBase`              | Public base resolving to `GET /request/:sessionId`                 |
-| `walletAuthorizationEndpoint` | Replaces the `openid4vp://` scheme the library emits               |
-| `credential`                  | `{ doctype, claims }`. Defaults to the mDL doctype + `age_over_18` |
+| Option                        | Purpose                                                                                                                             |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `signer`                      | Keypair bound to `certificateChain[0]` (leaf first)                                                                                 |
+| `certificateChain`            | DER-encoded X.509 chain, leaf first                                                                                                 |
+| `requestUriBase`              | Public base resolving to `GET /request/:sessionId`                                                                                  |
+| `walletAuthorizationEndpoint` | Replaces the `openid4vp://` scheme the library emits                                                                                |
+| `credential`                  | `{ doctype, claims }`. Defaults to the mDL doctype + `age_over_18`                                                                  |
+| `allowSelfSignedCertificate`  | Accept a self-signed leaf. Local labs and tests only: HAIP requires a chain to a trust anchor, so the request is refused by default |
 
 Lab-only: setting `doctype` to the German sandbox PID mdoc doctype (`eu.europa.ec.eudi.pid.1`) switches the query to a dual-format ask, SD-JWT VC and mdoc offered together via DCQL `credential_sets`, and `vpFormatsSupported` always advertises both `mso_mdoc` and `dc+sd-jwt` when `haip` is set. Only `age_over_18` has a claim mapping today; other claims are dropped. Not part of the OID4VP+HAIP certification above: see `docs/SUPPORTED.md` for supported vs roadmap status.
 
