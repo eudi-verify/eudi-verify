@@ -475,6 +475,42 @@ describe("Openid4vpEngine", () => {
       expect(data.vpToken).toEqual(vpToken);
     });
 
+    it("surfaces an encrypted wallet error response instead of a missing vp_token", async () => {
+      const engine = await buildHaipEngine();
+      const created = await engine.createSession({
+        sessionId: "haip-sess-err",
+        request: {},
+        baseUrl: "https://verify.example.com/api/eudi",
+        ttlMs: 300_000,
+      });
+      const { encryptionJwk } = created.engineData as {
+        encryptionJwk: webcrypto.JsonWebKey;
+      };
+      const recipientKey = await crypto.subtle.importKey(
+        "jwk",
+        encryptionJwk,
+        { name: "ECDH", namedCurve: "P-256" },
+        true,
+        [],
+      );
+      const payload = new TextEncoder().encode(
+        JSON.stringify({
+          error: "access_denied",
+          error_description: "user declined",
+          state: "haip-sess-err",
+        }),
+      );
+      const jwe = await new CompactEncrypt(payload)
+        .setProtectedHeader({ alg: "ECDH-ES", enc: "A256GCM" })
+        .encrypt(recipientKey);
+
+      await expect(
+        engine.parseCallback(new URLSearchParams({ response: jwe }).toString()),
+      ).rejects.toThrow(
+        /Wallet returned error: access_denied \(user declined\)/,
+      );
+    });
+
     it("round trips an encrypted callback whose JWE protected header carries the session's kid", async () => {
       const engine = await buildHaipEngine();
       const created = await engine.createSession({

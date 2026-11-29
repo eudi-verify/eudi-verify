@@ -359,6 +359,20 @@ export class Openid4vpEngine implements VerifierEngine {
       }
 
       const decrypted = await this.decryptHaipResponse(responseJwe);
+      // OpenID4VP 1.0 §8.5: a wallet that cannot or will not present sends
+      // an error response instead of a vp_token.
+      const { error, error_description } = decrypted as {
+        error?: unknown;
+        error_description?: unknown;
+      };
+      if (typeof error === "string") {
+        throw new Error(
+          `[Openid4vpEngine] Wallet returned error: ${error}` +
+            (typeof error_description === "string"
+              ? ` (${error_description})`
+              : ""),
+        );
+      }
       const sessionId = decrypted.state;
       if (!sessionId) {
         throw new Error(
