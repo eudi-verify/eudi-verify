@@ -53,9 +53,6 @@ async function loadHaipConfig(): Promise<
     certificateChain: [
       new Uint8Array(readFileSync(join(dir, "leaf-cert.der"))),
     ],
-    // gen-haip-fixtures.ts writes a self-signed leaf. Unset this for a
-    // registrar-issued certificate.
-    allowSelfSignedCertificate: process.env.EUDI_HAIP_SELF_SIGNED === "1",
     requestUriBase: `${BASE_URL}/request`,
     walletAuthorizationEndpoint: process.env.EUDI_HAIP_WALLET_AUTH_ENDPOINT,
     ...(doctype && {
