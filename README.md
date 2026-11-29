@@ -15,6 +15,8 @@ Open-source toolkit for privacy-preserving verification with the European Digita
 **Live demo:** https://demo.eudi-verify.eu/
 
 > **Status:** preview release. Feature-complete for integration development. Not yet audited for production identity verification; production EUDI Wallets expected Dec 2026.
+>
+> **Development is paused until spring 2027.** Issues and pull requests may wait several weeks. Security reports are still handled: see [SECURITY.md](SECURITY.md).
 
 ---
 
