@@ -4,7 +4,7 @@ packages:
 
 overrides:
   esbuild: ">=0.28.1"
-  vite: ">=6.4.3"
+  vite: ">=6.4.4"
   # ^3.15.1 — not >=3.15.0 or bare >=. Bare >= pulls js-yaml 4.x, which drops
   # safeLoad and breaks @changesets/cli → @manypkg/get-packages →
   # read-yaml-file@1.1.0. 3.15.1 fixes CVE-2026-59870 (quadratic CPU via
@@ -56,3 +56,9 @@ auditConfig:
     # Dev-only, via @changesets/cli → fast-glob → micromatch, parsing our own
     # globs. Remove once braces >=3.0.4 ships.
     - GHSA-vfj7-8cjw-p6xm
+    # @sd-jwt/decode getClaims drops a Disclosure with no matching digest
+    # instead of failing: no fixed release on npm. Runtime path, via
+    # @openeudi/openid4vp, which refuses any Disclosure whose hash is not in
+    # the signed payload before getClaims runs. Remove with the upgrade to
+    # @openeudi/openid4vp >=0.21.0, which drops the dependency.
+    - GHSA-f9j6-8p6x-r9j6
