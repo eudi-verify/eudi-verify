@@ -1,5 +1,12 @@
 # example-vue
 
+## 0.1.13
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @eudi-verify/embed@1.6.0
+
 ## 0.1.12
 
 ### Patch Changes
