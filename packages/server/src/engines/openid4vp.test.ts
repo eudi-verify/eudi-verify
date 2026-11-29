@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { X509Certificate, type webcrypto } from "node:crypto";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { decodeJwt, CompactEncrypt, SignJWT } from "jose";
 import { Openid4vpEngine } from "./openid4vp.js";
 import { StaticTrustStore } from "@openeudi/openid4vp";
@@ -680,6 +680,16 @@ describe("Openid4vpEngine", () => {
    */
   describe("SessionTranscript binding (captured fixture)", () => {
     const { binding, state, request, vpToken } = bindingFixture;
+
+    // The captured credential's MSO validity window has passed; pin the
+    // clock to the capture date so expiry does not mask the binding checks.
+    beforeAll(() => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-07-19T12:00:00Z"));
+    });
+    afterAll(() => {
+      vi.useRealTimers();
+    });
 
     function buildEngine(): Openid4vpEngine {
       return new Openid4vpEngine({

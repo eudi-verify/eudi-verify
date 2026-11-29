@@ -8,7 +8,7 @@ For day-to-day contribution (setup, PRs, tests), see [CONTRIBUTING.md](../CONTRI
 
 - Maintainer access to the `@eudi-verify` npm org
 - Node.js 22+ and `pnpm` (same as [CONTRIBUTING.md](../CONTRIBUTING.md))
-- `GITHUB_TOKEN` set in the environment ([one-time setup](#github-token-for-changelog-generation))
+- `gh` CLI logged in, to supply `GITHUB_TOKEN` for `pnpm changeset version` ([one-time setup](#github-token-for-changelog-generation))
 - Signed tags configured if you want Verified tags on GitHub ([one-time setup](#signed-tags))
 - Playwright browsers installed once per machine: `pnpm exec playwright install` (needed for `pnpm test:e2e`)
 - At least one merged changeset on `main` since the last publish
@@ -39,10 +39,10 @@ Do these in order on an up-to-date `main`.
 pnpm changeset status --verbose
 ```
 
-If the versions look right (`GITHUB_TOKEN` must be set):
+If the versions look right:
 
 ```bash
-pnpm changeset version
+GITHUB_TOKEN=$(gh auth token) pnpm changeset version
 ```
 
 Review generated version bumps, changelogs, and `package.json` / lockfile changes.
@@ -144,20 +144,16 @@ gh release create vX.Y.Z --title "vX.Y.Z" --generate-notes
 
 `.changeset/config.json` uses `@changesets/changelog-github`, which calls the GitHub API to link PRs and authors in **package** `CHANGELOG.md` files. This is separate from GitHub **release** notes (§7). `pnpm changeset version` fails without `GITHUB_TOKEN`.
 
-**Recommended (classic PAT):**
-
-1. Create a token with `read:user` and `repo:status` only ([GitHub token settings](https://github.com/settings/tokens/new?scopes=read:user,repo:status&description=changesets)).
-2. Add to `~/.zshrc` or `~/.bashrc`:
+Pass the token to that one command, as in [§1](#1-preview-and-bump-versions):
 
 ```bash
-export GITHUB_TOKEN=ghp_…   # your PAT: read:user + repo:status only
+gh auth login    # once per machine; check with gh auth status
+GITHUB_TOKEN=$(gh auth token) pnpm changeset version
 ```
 
-3. Open a new shell (or `source` your profile), then run `pnpm changeset version`.
+Do not `export GITHUB_TOKEN` in your shell profile. Every process you start inherits it, including install scripts, dev servers, and editor extensions in other repos.
 
-No `repo` or `write` scope is needed. After the `export` is in your profile, you should not see this error again unless the token is revoked or expires.
-
-**Optional (`gh` shortcut):** `export GITHUB_TOKEN=$(gh auth token)` works for the current shell; refresh with `gh auth refresh` when it expires.
+To use a narrower token than your `gh` login: create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) with public repositories read-only access and an expiry date, store it in your OS credential store, and pass it the same way. No write scope is needed.
 
 ### Signed tags
 
