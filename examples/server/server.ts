@@ -205,7 +205,7 @@ async function sendResponse(
   );
 }
 
-const server = createServer(async (req, res) => {
+async function route(req: IncomingMessage, res: ServerResponse) {
   const url = new URL(req.url || "/", `http://localhost:${PORT}`);
   const path = url.pathname;
 
@@ -437,6 +437,24 @@ const server = createServer(async (req, res) => {
   res.end(
     JSON.stringify({ error: "not_found", message: "Endpoint not found" }),
   );
+}
+
+// A throw inside an async request handler is an unhandled rejection, which
+// exits Node. Catch here so a malformed body cannot stop the server.
+const server = createServer((req, res) => {
+  route(req, res).catch((err) => {
+    console.error(err);
+    if (res.headersSent) return res.destroy();
+    const badJson = err instanceof SyntaxError;
+    res.writeHead(badJson ? 400 : 500, { "Content-Type": "application/json" });
+    res.end(
+      JSON.stringify(
+        badJson
+          ? { error: "bad_request", message: "Invalid JSON body" }
+          : { error: "internal_error", message: "Internal server error" },
+      ),
+    );
+  });
 });
 
 bootstrap().then(() => {

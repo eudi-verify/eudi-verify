@@ -204,6 +204,7 @@
 - Per-IP rate limiting (10 requests/min default, configurable)
 - Session TTL limits memory growth (5 minutes default)
 - Configurable rate limit thresholds (`maxRequests`, `windowMs`)
+- Example server catches request handler errors and returns `400` for malformed JSON bodies or `500` otherwise, so a bad request cannot stop the process
 
 **Residual Risk**: Medium - sophisticated attacks may need CDN/WAF
 
