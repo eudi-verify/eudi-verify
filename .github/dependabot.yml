@@ -3,11 +3,12 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
     # Scoped to @openeudi/* on purpose: the verifier engine tracks that
     # library closely (a release there can remove a local workaround), and
-    # a PR per release is the notification. Everything else stays off so
-    # the queue does not fill with routine bumps.
+    # a PR is the notification. Everything else stays off so the queue does
+    # not fill with routine bumps. Monthly while development is paused;
+    # GitHub security alerts are separate and unaffected.
     open-pull-requests-limit: 5
     allow:
       - dependency-name: "@openeudi/*"

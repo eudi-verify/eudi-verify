@@ -176,4 +176,4 @@ Please see [SECURITY.md](SECURITY.md) for our vulnerability disclosure process.
 ---
 
 **Last Updated**: 2026-07-19  
-**Version**: 1.5.1
+**Version**: 1.6.0

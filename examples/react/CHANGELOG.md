@@ -1,5 +1,12 @@
 # example-react
 
+## 0.1.15
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @eudi-verify/react@1.6.0
+
 ## 0.1.14
 
 ### Patch Changes

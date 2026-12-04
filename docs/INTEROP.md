@@ -31,6 +31,8 @@ Registered as a relying party with the sandbox registrar, obtained an X.509 acce
 | Dual-format DCQL via `credential_sets`                     | Wallet resolves both options against credentials it holds and presents one of them. Which one is the wallet's choice                          |
 | Registration certificate / `verifier_info`                 | Not required by this wallet for an age claim. Still expected by the sandbox's own request validator, so treat it as a profile-conformance gap |
 
+**Changed as of 2026-11-29:** the sandbox wallet now refuses a request without a registration certificate, with an `invalid_request` error response (`verifier_info has no WRPRC`). `Openid4vpEngine` does not send `verifier_info` yet, so the sandbox wallet cannot currently present to it.
+
 Those runs used `EUDI_TRUST=skip`, so `trustLevel` was `none`. What they establish is that the wallet trusts the verifier, which is the opposite direction from issuer trust anchoring. That second direction was closed three days later.
 
 ### Anchored issuer trust (2026-08-31)
