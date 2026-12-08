@@ -160,17 +160,33 @@ Or pass `className` and `style` props directly:
 
 ## Usage with Next.js
 
-This component registers a custom element and must run in the browser. Use the `'use client'` directive:
+The widget is a custom element, so it can only load in the browser. `'use client'` alone is not enough: load it with `next/dynamic` and `ssr: false`.
 
 ```tsx
+// app/verify-widget.tsx
 "use client";
 
 import { EudiVerify } from "@eudi-verify/react";
 
-export default function VerificationPage() {
+export default function VerifyWidget() {
   return <EudiVerify apiUrl="/api/eudi" request={{ age_over_18: true }} />;
 }
 ```
+
+```tsx
+// app/page.tsx
+"use client";
+
+import dynamic from "next/dynamic";
+
+const VerifyWidget = dynamic(() => import("./verify-widget"), { ssr: false });
+
+export default function VerificationPage() {
+  return <VerifyWidget />;
+}
+```
+
+Full example: [examples/nextjs](../../examples/nextjs/).
 
 ## Testing
 
