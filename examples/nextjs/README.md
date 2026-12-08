@@ -37,8 +37,8 @@ examples/nextjs/
 │   │   └── route.ts             # Serves shared/demo-*.js files as same-origin scripts
 │   ├── layout.tsx                # Root layout (<html>/<body>, global styles)
 │   ├── page.tsx                  # Server Component: static page shell
-│   ├── verify-widget.tsx         # 'use client' — widget, state, and event handlers
-│   ├── verify-widget-loader.tsx  # 'use client' — loads the widget with SSR disabled
+│   ├── verify-widget.tsx         # 'use client': widget, state, and event handlers
+│   ├── verify-widget-loader.tsx  # 'use client': loads the widget with SSR disabled
 │   ├── globals.css
 │   └── eu-emblem.svg
 ├── public/                       # Shared demo wallet assets (served as static files)
@@ -52,7 +52,7 @@ The backend lives in `examples/server/` (shared across all examples).
 ## Why the widget is split into two files
 
 `<eudi-verify>` is a custom element (web component). Custom elements extend
-`HTMLElement`, which only exists in the browser — the class definition itself
+`HTMLElement`, which only exists in the browser: the class definition itself
 throws during any server-side module evaluation, including the render pass
 Next.js does for Client Components.
 
@@ -138,7 +138,7 @@ export default function VerifyWidget() {
 ```
 
 This file is only ever loaded client-side, via `verify-widget-loader.tsx` (see
-above) — it is never imported directly from `page.tsx`.
+above): it is never imported directly from `page.tsx`.
 
 ## Theming
 

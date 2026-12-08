@@ -1,6 +1,10 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import { EudiVerify, type EudiVerifyRef } from "@eudi-verify/react";
+import {
+  EudiVerify,
+  type EudiVerifyRef,
+  type VerificationState,
+} from "@eudi-verify/react";
 import { inspectLink, wireInspectLog } from "../../shared/demo-inspect.js";
 import {
   clearVerifierAudit,
@@ -20,20 +24,26 @@ function receiptInspectUrl(rid: string) {
   return `/api/demo/receipt/${encodeURIComponent(rid)}`;
 }
 
+// Safe to read window here: this module only loads in the browser (ssr: false).
+function errorFromUrl() {
+  const error = new URLSearchParams(window.location.search).get("error");
+  if (!error) return null;
+  const messages: Record<string, string> = {
+    invalid_token: "Token validation failed. Please try again.",
+    missing_token: "Missing verification token. Please try again.",
+  };
+  return messages[error] || "Verification failed. Please try again.";
+}
+
 export default function VerifyWidget() {
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(errorFromUrl);
   const [curlCommand, setCurlCommand] = useState<string>("");
   const [showDemoWallet, setShowDemoWallet] = useState(false);
   const [showCurlHint, setShowCurlHint] = useState(false);
   const widgetRef = useRef<EudiVerifyRef>(null);
   const errorAlertRef = useRef<HTMLDivElement>(null);
-  const logRef = useRef<HTMLOListElement>(null);
-
-  useEffect(() => {
-    if (logRef.current) wireInspectLog(logRef.current);
-  }, []);
 
   const log = (message: string, html = false) => {
     const entry = pushVerifierAudit(message, html);
@@ -67,27 +77,15 @@ export default function VerifyWidget() {
 
   const showError = (message: string) => {
     setErrorMessage(message);
-    setTimeout(() => errorAlertRef.current?.focus(), 100);
   };
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const errorParam = params.get("error");
-    if (errorParam) {
-      const messages: Record<string, string> = {
-        invalid_token: "Token validation failed. Please try again.",
-        missing_token: "Missing verification token. Please try again.",
-      };
-      showError(
-        messages[errorParam] || "Verification failed. Please try again.",
-      );
-    }
-  }, []);
+    errorAlertRef.current?.focus();
+  }, [errorMessage]);
 
-  const handleStateChange = ({ state }: { state: any }) => {
-    const status = state.status;
-
-    switch (status) {
+  // rejected, expired and error have their own handlers below.
+  const handleStateChange = ({ state }: { state: VerificationState }) => {
+    switch (state.status) {
       case "loading":
         clearVerifierAudit();
         setLogs([]);
@@ -120,16 +118,6 @@ export default function VerifyWidget() {
         log("Status: waiting_for_wallet");
         break;
 
-      case "rejected":
-        log(`Verification rejected${state.error ? `: ${state.error}` : ""}`);
-        break;
-
-      case "expired":
-        log("Session expired");
-        showError("Verification session expired. Please try again.");
-        resetSessionUi();
-        break;
-
       case "verified":
         if ("token" in state && currentSessionId) {
           log(
@@ -137,14 +125,6 @@ export default function VerifyWidget() {
             true,
           );
         }
-        break;
-
-      case "error":
-        if ("error" in state) {
-          log(`Error: ${state.error}`);
-          showError("Verification failed. Please try again.");
-        }
-        resetSessionUi();
         break;
 
       case "idle":
@@ -179,6 +159,8 @@ export default function VerifyWidget() {
             `POST /api/checkout → 200 – ${inspectLink(receiptInspectUrl(result.receiptId))}`,
             true,
           );
+          // success.html is a static file in public/, so the router can't open it.
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
           window.location.href = `/success.html?rid=${encodeURIComponent(result.receiptId)}`;
         } else {
           showError("Checkout failed. Please try again.");
@@ -264,7 +246,7 @@ export default function VerifyWidget() {
       {logs.length > 0 && (
         <div className="card log-card">
           <h3>Verification log</h3>
-          <ol className="verification-log" ref={logRef}>
+          <ol className="verification-log" ref={wireInspectLog}>
             {logs.map((entry, i) =>
               entry.html ? (
                 <li

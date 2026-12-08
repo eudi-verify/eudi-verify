@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- home links do a full reload to reset the widget */
 import Image from "next/image";
-import Link from "next/link";
 import VerifyWidgetLoader from "./verify-widget-loader";
 
 export default function Page() {
@@ -15,7 +15,7 @@ export default function Page() {
 
       <div className="page-shell">
         <header className="site-header">
-          <Link href="/" className="site-header__brand">
+          <a href="/" className="site-header__brand">
             <Image
               className="eu-emblem"
               src="/eu-emblem.svg"
@@ -30,7 +30,7 @@ export default function Page() {
                 Age verification demo
               </span>
             </span>
-          </Link>
+          </a>
         </header>
 
         <main id="main-content" className="page-main" tabIndex={-1}>
@@ -54,9 +54,9 @@ export default function Page() {
               </p>
             </div>
 
-            <Link href="/" className="back-link">
+            <a href="/" className="back-link">
               ← Back to home
-            </Link>
+            </a>
           </div>
         </main>
 

@@ -117,7 +117,13 @@ Build once from the repository root, then start API + frontend in separate termi
 ```bash
 pnpm install && pnpm build
 cd examples/server && pnpm start          # API :3000
-cd examples/html-vanilla && pnpm start    # or examples/react, examples/vue, examples/nextjs :3001
+cd examples/html-vanilla && pnpm start    # or examples/react, examples/vue :3001
+```
+
+The Next.js example is outside the pnpm workspace, so it installs separately:
+
+```bash
+cd examples/nextjs && pnpm install --ignore-workspace && pnpm dev    # :3001
 ```
 
 See [examples/html-vanilla](../examples/html-vanilla/), [examples/react](../examples/react/), [examples/vue](../examples/vue/), [examples/nextjs](../examples/nextjs/).
