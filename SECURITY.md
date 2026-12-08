@@ -2,25 +2,26 @@
 
 ## Project Status
 
-⚠️ **Active Development — Pre-Audit**
+⚠️ **Preview release: not audited**
 
-This project is currently in **demo mode** and has not undergone independent security audit. It is NOT recommended for production use until:
+This project has not undergone an independent security audit. Development is paused until spring 2027, but security reports are still handled. It is NOT recommended for production use until:
 
 - [ ] Third-party security audit completed
-- [ ] Production mode with real EUDI Wallet integration tested
+- [ ] Production mode tested with certified national EUDI Wallets
 - [ ] This notice removed from documentation
 
 **Current limitations:**
 
-- Demo mode only (simulated credentials)
-- No production EUDI Wallet integration
-- Pre-audit stage
+- Demo mode is the default: credentials are simulated, so never use it for real identity verification
+- Production mode has only been tested with reference and sandbox wallets: see [docs/INTEROP.md](docs/INTEROP.md)
+- `skipTrustCheck` is for lab use only: it accepts credentials without checking who issued them
 
 ## Supported Versions
 
-| Version | Supported          | Notes          |
-| ------- | ------------------ | -------------- |
-| 0.x.x   | :white_check_mark: | Demo mode only |
+| Version            | Supported          | Notes                         |
+| ------------------ | ------------------ | ----------------------------- |
+| Latest 1.x release | :white_check_mark: | Security fixes ship here      |
+| Older versions     | :x:                | Upgrade to the latest release |
 
 ## Reporting a Vulnerability
 
