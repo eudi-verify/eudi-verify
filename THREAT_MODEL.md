@@ -204,6 +204,7 @@
 - Per-IP rate limiting (10 requests/min default, configurable)
 - Session TTL limits memory growth (5 minutes default)
 - Configurable rate limit thresholds (`maxRequests`, `windowMs`)
+- Example server catches request handler errors and returns `400` for malformed JSON bodies or `500` otherwise, so a bad request cannot stop the process
 
 **Residual Risk**: Medium - sophisticated attacks may need CDN/WAF
 
@@ -310,4 +311,4 @@ See [docs/rules/threat-model-sync.md](docs/rules/threat-model-sync.md) for sync 
 ---
 
 **Last Updated**: 2026-07-19  
-**Version**: 1.5.1 (demo + OpenID4VP production engine)
+**Version**: 1.6.0 (demo + OpenID4VP production engine)

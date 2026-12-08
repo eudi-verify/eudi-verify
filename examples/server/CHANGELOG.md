@@ -1,5 +1,12 @@
 # example-server
 
+## 0.1.15
+
+### Patch Changes
+
+- Updated dependencies [[`fe3344f`](https://github.com/eudi-verify/eudi-verify/commit/fe3344f3dc59727424274fc925bb0bab7df44e6e)]:
+  - @eudi-verify/server@1.6.0
+
 ## 0.1.14
 
 ### Patch Changes

@@ -2,7 +2,7 @@
 
 **Canonical reference** for what works today vs what is planned. Update this file whenever support changes; keep [README.md](../README.md) in sync.
 
-**Current release:** v1.5.1 — all four packages (`@eudi-verify/server`, `@eudi-verify/client`, `@eudi-verify/embed`, `@eudi-verify/react`) share a single version line. Stable integration API; demo engine by default, optional OpenID4VP production engine for AV age attestation. See [Current Limitations](../README.md#current-limitations).
+**Current release:** v1.6.0 — all four packages (`@eudi-verify/server`, `@eudi-verify/client`, `@eudi-verify/embed`, `@eudi-verify/react`) share a single version line. Stable integration API; demo engine by default, optional OpenID4VP production engine for AV age attestation. See [Current Limitations](../README.md#current-limitations).
 
 ---
 
@@ -29,7 +29,7 @@
 | **Vue**        | ✅ Supported         | Import `@eudi-verify/embed`; configure `<eudi-verify>` as a custom element              |
 | **Next.js**    | 🟡 Guide, no library | `@eudi-verify/react`, mounted client-side; no dedicated `@eudi-verify/next` package yet |
 | **Custom UI**  | ✅ Supported         | `@eudi-verify/client` (vanilla TS, zero framework deps)                                 |
-| **WordPress**  | 🟡 Manual embed      | Add script + element in theme/block; no plugin yet                                      |
+| **WordPress**  | 🟡 Manual embed      | [wordpress.md](./wordpress.md): add script + element in theme/block; no plugin yet      |
 
 **Documented integration:** [integration-frontend.md](./integration-frontend.md), [packages/embed/README.md](../packages/embed/README.md), [packages/react/README.md](../packages/react/README.md), [INTEGRATION.md](./INTEGRATION.md)
 

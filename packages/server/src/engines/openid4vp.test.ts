@@ -405,6 +405,7 @@ describe("Openid4vpEngine", () => {
         haip: {
           signer: { privateKey: signerPrivateKey, publicKey: signerPublicKey },
           certificateChain: [certDer],
+          allowSelfSignedCertificate: true,
           requestUriBase: "https://verify.example.com/api/eudi/request",
           walletAuthorizationEndpoint: "https://suite.example.com/authorize",
         },
@@ -472,6 +473,42 @@ describe("Openid4vpEngine", () => {
       expect(data.sessionId).toBe("haip-sess-2");
       expect(data.state).toBe("haip-sess-2");
       expect(data.vpToken).toEqual(vpToken);
+    });
+
+    it("surfaces an encrypted wallet error response instead of a missing vp_token", async () => {
+      const engine = await buildHaipEngine();
+      const created = await engine.createSession({
+        sessionId: "haip-sess-err",
+        request: {},
+        baseUrl: "https://verify.example.com/api/eudi",
+        ttlMs: 300_000,
+      });
+      const { encryptionJwk } = created.engineData as {
+        encryptionJwk: webcrypto.JsonWebKey;
+      };
+      const recipientKey = await crypto.subtle.importKey(
+        "jwk",
+        encryptionJwk,
+        { name: "ECDH", namedCurve: "P-256" },
+        true,
+        [],
+      );
+      const payload = new TextEncoder().encode(
+        JSON.stringify({
+          error: "access_denied",
+          error_description: "user declined",
+          state: "haip-sess-err",
+        }),
+      );
+      const jwe = await new CompactEncrypt(payload)
+        .setProtectedHeader({ alg: "ECDH-ES", enc: "A256GCM" })
+        .encrypt(recipientKey);
+
+      await expect(
+        engine.parseCallback(new URLSearchParams({ response: jwe }).toString()),
+      ).rejects.toThrow(
+        /Wallet returned error: access_denied \(user declined\)/,
+      );
     });
 
     it("round trips an encrypted callback whose JWE protected header carries the session's kid", async () => {
@@ -616,7 +653,11 @@ describe("Openid4vpEngine", () => {
         cnf: { jwk: holderPublicJwk },
         age_equal_or_over: { "18": true },
       })
-        .setProtectedHeader({ alg: "ES256", x5c: [haipSigner.certDerBase64] })
+        .setProtectedHeader({
+          alg: "ES256",
+          typ: "dc+sd-jwt",
+          x5c: [haipSigner.certDerBase64],
+        })
         .setIssuedAt()
         .setIssuer("https://pid-provider.example")
         .sign(issuerPrivateKey);
@@ -652,6 +693,7 @@ describe("Openid4vpEngine", () => {
         sessionWith(),
       );
 
+      expect(result.error).toBeUndefined();
       expect(result.success).toBe(true);
       expect(result.status).toBe("verified");
       expect(result.claims).toEqual({ age_over_18: true });
@@ -739,11 +781,10 @@ describe("Openid4vpEngine", () => {
     });
 
     /**
-     * Regression: `buildPidDcqlQuery` lists SD-JWT first, and the library
-     * dispatches presentation decoding off `credentials[0].format`. Without
-     * the reorder in `queryForPresented`, this same captured mdoc token is
-     * handed to the SD-JWT parser undecoded and fails closed — meaning an
-     * mdoc-holding wallet could never satisfy a dual-format ask.
+     * Regression: `buildPidDcqlQuery` lists SD-JWT first. The library must
+     * decode the credential actually presented, not `credentials[0].format`
+     * (fixed upstream in @openeudi/openid4vp 0.10.1), or an mdoc-holding
+     * wallet could never satisfy a dual-format ask.
      */
     it("verifies an mdoc presentation against a dual-format query that lists SD-JWT first", async () => {
       const session = sessionWith();

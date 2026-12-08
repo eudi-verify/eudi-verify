@@ -220,11 +220,11 @@ importers:
   packages/server:
     dependencies:
       '@openeudi/core':
-        specifier: ^0.8.0
-        version: 0.8.0(qrcode@1.5.4)
+        specifier: ^0.9.0
+        version: 0.9.0(qrcode@1.5.4)
       '@openeudi/openid4vp':
-        specifier: ^0.10.0
-        version: 0.10.0(xpath@0.0.34)
+        specifier: ^0.21.0
+        version: 0.21.0(xpath@0.0.34)
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
@@ -657,19 +657,22 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@openeudi/core@0.8.0':
-    resolution: {integrity: sha512-Ao3F6OXHUW+uDgQPYjOydGW0AQaXrK0jaBq+7ofUfulj2k1Oq2dRQnls4pN92hHAButQQPJMUdrnvAuaAYDSWg==}
+  '@openeudi/core@0.9.0':
+    resolution: {integrity: sha512-bHLnnbJi3ARg02FWNu3S79wKrBTo7eptUWHGQFU0WOjNZuBkYzLIukZzZgrUAc4z6tvLR88LF9+soxAn+wOawg==}
+    engines: {node: '>=22'}
     peerDependencies:
       qrcode: ^1.5.0
     peerDependenciesMeta:
       qrcode:
         optional: true
 
-  '@openeudi/dcql@0.2.0':
-    resolution: {integrity: sha512-+1th0+RcVV2xbyMaj0cqum1iWy04G2jfJ23b3C9I5jb2GoTDTd7mNOBeOUbJ+F4IwWEBAFYMlbQdDmdoqV8gkw==}
+  '@openeudi/dcql@0.3.0':
+    resolution: {integrity: sha512-TU+oL4rcHldC32/Fp5bMjfKSBSLekLvQuT9EreKz1VZWlRWBprCOK3fS2nM5k+AuaXoawFX4nYR7Puqix9jkSg==}
+    engines: {node: '>=22'}
 
-  '@openeudi/openid4vp@0.10.0':
-    resolution: {integrity: sha512-1ihSDz+aMOF/JllRstyAhnFAkUQTzDqsxNpbpl2uE80x1yxmHYDEBs63j8p2iHuSWOP5NqMrR1qYD+u42bGn+w==}
+  '@openeudi/openid4vp@0.21.0':
+    resolution: {integrity: sha512-3NjHD7IfFV6plOfnrtSJ0I9mKmNhNFB1qYuP1WYAV/hUfGiJfwjYt7edyY2GDx7xPYVCqNNxAxYYlo5bg92jZA==}
+    engines: {node: '>=22'}
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
@@ -975,21 +978,6 @@ packages:
 
   '@scarf/scarf@1.4.0':
     resolution: {integrity: sha512-xxeapPiUXdZAE3che6f3xogoJPeZgig6omHEy1rIY5WVsB3H2BHNnZH+gHG6x91SCWyQCzWGsuL2Hh3ClO5/qQ==}
-
-  '@sd-jwt/decode@0.19.0':
-    resolution: {integrity: sha512-gRfpJseFRy3bFMdlmJjVjuEcLNuekpiZJD2F2luJIKVlk26AEjZSJf6377vwNySa8hb+i4MZDwdy14lcTTmqtA==}
-    engines: {node: '>=20'}
-    deprecated: 'Merged into @sd-jwt/core (>= 0.20.0). Security: GHSA-f9j6-8p6x-r9j6.'
-
-  '@sd-jwt/types@0.19.0':
-    resolution: {integrity: sha512-nfuC9zRLKe7o4HSvc+N4ojWRAxo4JGfgcNWpR7bJloLUlnE9eQuu9h9pEaJZht7KRwMpGorNTIdYpoi1btuiew==}
-    engines: {node: '>=20'}
-    deprecated: Package got merged into @sd-jwt/core, please use this instead
-
-  '@sd-jwt/utils@0.19.0':
-    resolution: {integrity: sha512-bDwDRjfxMBNOsAXY8q8hnxQq7jdOWxrdqTK926Mxt8DN+ttXbXbZIPLwSh84M90WP0V7+WdkXlZD31iISzUR3w==}
-    engines: {node: '>=20'}
-    deprecated: Package got merged into @sd-jwt/core, please use this instead
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -1523,8 +1511,8 @@ packages:
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   csstype@3.2.3:
@@ -2014,9 +2002,6 @@ packages:
   joycon@3.1.1:
     resolution: {integrity: sha512-34wB/Y7MW7bzjKRjUKTa46I2Z7eV62Rkhva+KkopW7Qvv/OSWBqvkSY7vusOPrNuZcUG3tApvdVgNB8POj3SPw==}
     engines: {node: '>=10'}
-
-  js-base64@3.9.2:
-    resolution: {integrity: sha512-6zayE8QlUdiweYI6cETD/XBSqFcoCUlufn/29PJR99r82x1yDnIprRca0YvAYpAW+ez0GuQkVBC6xG5QkD7OjA==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -2976,8 +2961,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3489,19 +3474,18 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.1
 
-  '@openeudi/core@0.8.0(qrcode@1.5.4)':
+  '@openeudi/core@0.9.0(qrcode@1.5.4)':
     dependencies:
       uuid: 11.1.1
     optionalDependencies:
       qrcode: 1.5.4
 
-  '@openeudi/dcql@0.2.0': {}
+  '@openeudi/dcql@0.3.0': {}
 
-  '@openeudi/openid4vp@0.10.0(xpath@0.0.34)':
+  '@openeudi/openid4vp@0.21.0(xpath@0.0.34)':
     dependencies:
-      '@openeudi/dcql': 0.2.0
+      '@openeudi/dcql': 0.3.0
       '@peculiar/x509': 2.0.0
-      '@sd-jwt/decode': 0.19.0
       '@xmldom/xmldom': 0.9.12
       cbor-x: 1.6.5
       jose: 6.2.8
@@ -3759,18 +3743,6 @@ snapshots:
     optional: true
 
   '@scarf/scarf@1.4.0': {}
-
-  '@sd-jwt/decode@0.19.0':
-    dependencies:
-      '@sd-jwt/types': 0.19.0
-      '@sd-jwt/utils': 0.19.0
-
-  '@sd-jwt/types@0.19.0': {}
-
-  '@sd-jwt/utils@0.19.0':
-    dependencies:
-      '@sd-jwt/types': 0.19.0
-      js-base64: 3.9.2
 
   '@standard-schema/spec@1.1.0': {}
 
@@ -4526,7 +4498,7 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -4924,7 +4896,7 @@ snapshots:
       buffer-image-size: 0.6.4
       entities: 7.0.1
       whatwg-mimetype: 3.0.0
-      ws: 8.21.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -5109,8 +5081,6 @@ snapshots:
   jose@6.2.8: {}
 
   joycon@3.1.1: {}
-
-  js-base64@3.9.2: {}
 
   js-tokens@4.0.0: {}
 
@@ -5682,7 +5652,7 @@ snapshots:
 
   spawndamnit@3.0.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       signal-exit: 4.1.0
 
   sprintf-js@1.0.3: {}
@@ -6050,7 +6020,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.21.0: {}
+  ws@8.23.1: {}
 
   xadesjs@2.6.8(@xmldom/xmldom@0.9.12)(xpath@0.0.34):
     dependencies:

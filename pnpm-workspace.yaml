@@ -47,21 +47,9 @@ allowBuilds:
 onlyBuiltDependencies:
   - esbuild
 
-# 0.10.0 lands the x509_hash support we ran the OIDF certification against
-# (openeudi/openid4vp#33, reviewed and merged upstream), so the release-age
-# cooldown adds nothing here: we tracked this change through review ourselves.
-minimumReleaseAgeExclude:
-  - "@openeudi/openid4vp@0.10.0"
-
 auditConfig:
   ignoreGhsas:
     # braces DoS via nested patterns: no fixed release (3.0.4) on npm yet.
     # Dev-only, via @changesets/cli → fast-glob → micromatch, parsing our own
     # globs. Remove once braces >=3.0.4 ships.
     - GHSA-vfj7-8cjw-p6xm
-    # @sd-jwt/decode getClaims drops a Disclosure with no matching digest
-    # instead of failing: no fixed release on npm. Runtime path, via
-    # @openeudi/openid4vp, which refuses any Disclosure whose hash is not in
-    # the signed payload before getClaims runs. Remove with the upgrade to
-    # @openeudi/openid4vp >=0.21.0, which drops the dependency.
-    - GHSA-f9j6-8p6x-r9j6
