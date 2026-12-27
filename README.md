@@ -82,9 +82,9 @@ cd examples/server && pnpm start
 cd examples/html-vanilla && pnpm start
 ```
 
-Open `http://localhost:3001`. The shared API server runs the full `@eudi-verify/server` implementation. Frontend examples (html-vanilla, React, Vue) connect to the same backend. The wallet side is simulated through a demo wallet page.
+Open `http://localhost:3001`. The shared API server runs the full `@eudi-verify/server` implementation. Frontend examples (html-vanilla, React, Vue, Next.js) connect to the same backend. The wallet side is simulated through a demo wallet page.
 
-See the [HTML](examples/html-vanilla/README.md), [React](examples/react/README.md), and [Vue](examples/vue/README.md) example guides for setup details.
+See the [HTML](examples/html-vanilla/README.md), [React](examples/react/README.md), [Vue](examples/vue/README.md), and [Next.js](examples/nextjs/README.md) example guides for setup details.
 
 ---
 

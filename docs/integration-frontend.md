@@ -201,17 +201,33 @@ function App() {
 
 ### Next.js
 
+The widget is a custom element, so it can only load in the browser. `'use client'` alone is not enough: load it with `next/dynamic` and `ssr: false`.
+
 ```tsx
+// app/verify-widget.tsx
 "use client";
 
 import { EudiVerify } from "@eudi-verify/react";
 
-export default function VerificationPage() {
+export default function VerifyWidget() {
   return <EudiVerify apiUrl="/api/eudi" request={{ age_over_18: true }} />;
 }
 ```
 
-Reference app: [examples/react](../examples/react/). Full docs: [packages/react/README.md](../packages/react/README.md)
+```tsx
+// app/page.tsx
+"use client";
+
+import dynamic from "next/dynamic";
+
+const VerifyWidget = dynamic(() => import("./verify-widget"), { ssr: false });
+
+export default function VerificationPage() {
+  return <VerifyWidget />;
+}
+```
+
+Reference apps: [examples/react](../examples/react/), [examples/nextjs](../examples/nextjs/). Full docs: [packages/react/README.md](../packages/react/README.md)
 
 ---
 

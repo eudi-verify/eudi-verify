@@ -48,6 +48,7 @@ pnpm start
    - `examples/html-vanilla/`: `pnpm start` → http://localhost:3001
    - `examples/react/`: `pnpm dev` → http://localhost:3001
    - `examples/vue/`: `pnpm start` → http://localhost:3001
+   - `examples/nextjs/`: `pnpm install --ignore-workspace && pnpm dev` → http://localhost:3001
 
 Each frontend proxies `/api/*` to this server. Only one frontend can run at a time (all use port 3001).
 

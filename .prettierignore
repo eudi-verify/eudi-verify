@@ -9,3 +9,4 @@ examples/vue/playwright-report
 examples/vue/test-results
 examples/react/playwright-report
 examples/react/test-results
+examples/nextjs/.next

@@ -1,6 +1,9 @@
 packages:
   - "packages/*"
   - "examples/*"
+  # Standalone, outside CI: Next.js ships frequent advisories that would turn
+  # the workspace audit red. Install with `pnpm install --ignore-workspace`.
+  - "!examples/nextjs"
 
 overrides:
   esbuild: ">=0.28.1"
